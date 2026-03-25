@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kicktipp Historie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="hero reveal">
+      <p class="eyebrow">Saisonueberblick</p>
+      <h1>Meine Kicktipp Historie</h1>
+      <p class="subtitle">
+        Alle Saisons, Punkte und Platzierungen auf einen Blick. Klar, schnell und mit
+        Fokus auf Trends.
+      </p>
+      <div class="hero-badges">
+        <span id="badge-seasons">0 Saisons</span>
+        <span id="badge-points">0 Punkte gesamt</span>
+        <span id="badge-best">Bestes Ergebnis: -</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel reveal">
+        <div class="panel-top">
+          <h2>Leistungs-Entwicklung</h2>
+          <label class="select-wrap" for="year-filter">
+            Saison filtern
+            <select id="year-filter" aria-label="Saison filtern">
+              <option value="all">Alle</option>
+            </select>
+          </label>
+        </div>
+        <canvas id="points-chart" width="1100" height="360" aria-label="Punkte Verlauf"></canvas>
+      </section>
+
+      <section class="stats-grid">
+        <article class="panel stat reveal">
+          <p>Durchschnitt pro Saison</p>
+          <h3 id="stat-average">-</h3>
+        </article>
+        <article class="panel stat reveal">
+          <p>Bestplatzierung</p>
+          <h3 id="stat-rank">-</h3>
+        </article>
+        <article class="panel stat reveal">
+          <p>Verbesserung zur letzten Saison</p>
+          <h3 id="stat-delta">-</h3>
+        </article>
+      </section>
+
+      <section class="panel reveal">
+        <div class="panel-top">
+          <h2>Saison Historie</h2>
+          <p class="muted">Sortiert nach Jahr, neueste zuerst</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Saison</th>
+                <th>Tipps</th>
+                <th>Punkte</th>
+                <th>Platz</th>
+                <th>Quote</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="reveal">
+      <p>Gebaut fuer deine persoenliche Kicktipp-Story.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

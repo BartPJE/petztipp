@@ -1,0 +1,258 @@
+:root {
+  --bg: #fdf8ef;
+  --bg-accent: #ffe6c6;
+  --ink: #102a43;
+  --ink-soft: #334e68;
+  --panel: rgba(255, 255, 255, 0.72);
+  --line: rgba(16, 42, 67, 0.14);
+  --signal: #e76f51;
+  --signal-2: #2a9d8f;
+  --shadow: 0 18px 45px rgba(16, 42, 67, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 15%, #ffd7a8 0%, transparent 45%),
+    radial-gradient(circle at 90% 5%, #9ce5db 0%, transparent 40%),
+    linear-gradient(165deg, var(--bg) 0%, #fffdf8 55%, var(--bg-accent) 120%);
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.5;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(16, 42, 67, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 42, 67, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+main,
+.hero,
+footer {
+  width: min(1100px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.hero {
+  padding: 4.5rem 0 2.8rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font: 600 0.75rem "IBM Plex Mono", monospace;
+  color: var(--ink-soft);
+}
+
+h1 {
+  margin: 0.4rem 0 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.03;
+}
+
+.subtitle {
+  margin: 1rem 0 0;
+  max-width: 60ch;
+  color: var(--ink-soft);
+}
+
+.hero-badges {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.hero-badges span {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font: 600 0.8rem "IBM Plex Mono", monospace;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+
+.panel {
+  padding: 1.15rem 1.2rem;
+}
+
+.panel + .panel,
+.stats-grid,
+.panel.reveal + .panel.reveal {
+  margin-top: 1rem;
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.select-wrap {
+  font: 600 0.8rem "IBM Plex Mono", monospace;
+  color: var(--ink-soft);
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+select {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  padding: 0.35rem 0.55rem;
+  font: 600 0.85rem "IBM Plex Mono", monospace;
+}
+
+#points-chart {
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  display: block;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, rgba(42, 157, 143, 0.08), rgba(42, 157, 143, 0));
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.stat h3 {
+  margin: 0.35rem 0 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.muted {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 0.7rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.8rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font: 600 0.8rem "IBM Plex Mono", monospace;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+
+.rank-chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  font: 600 0.75rem "IBM Plex Mono", monospace;
+}
+
+.rank-gold {
+  background: #ffed9f;
+}
+
+.rank-silver {
+  background: #d7e8ff;
+}
+
+.rank-solid {
+  background: #c3f1d4;
+}
+
+footer {
+  padding: 1.7rem 0 3rem;
+  color: var(--ink-soft);
+  font: 500 0.9rem "IBM Plex Mono", monospace;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.reveal:nth-of-type(2) {
+  animation-delay: 80ms;
+}
+
+.reveal:nth-of-type(3) {
+  animation-delay: 140ms;
+}
+
+.reveal:nth-of-type(4) {
+  animation-delay: 210ms;
+}
+
+.reveal:nth-of-type(5) {
+  animation-delay: 280ms;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    max-width: 18ch;
+  }
+}
